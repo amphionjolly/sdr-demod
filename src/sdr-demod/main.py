@@ -13,19 +13,19 @@ from pipeline import SDRPipeline
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Production-grade Guided SDR Audio Demodulator in Python."
-    )
+        description="See more details at: https://github.com/amphionjolly/sdr-demod/blob/main/README.md"
+        )
     parser.add_argument(
         "--mode",
         choices=["NFM", "AM", "USB"],
         default="NFM",
-        help="Demodulation scheme (default: NFM)",
+        help="Demodulation mode to apply to input signal.",
     )
     parser.add_argument(
         "--source",
         choices=["live", "file"],
         default="file",
-        help="Input source type",
+        help="Signal source type",
     )
     parser.add_argument(
         "--file", type=str, help="Path to raw binary IQ file (required if --source=file)"
@@ -34,14 +34,23 @@ def parse_args():
         "--freq",
         type=float,
         default=145.500e6,
-        help="Center frequency in Hz (default: 145.5 MHz)",
+        help="Center frequency in Hz",
     )
     parser.add_argument(
         "--rate",
         type=int,
         default=2400000,
-        help="IQ Sample Rate in Hz (default: 2.4 MSPS)",
+        help="IQ Sample Rate in SPS (default: 2.4 MSPS)",
     )
+    parser.add_argument(
+            "--output", type=str, help="File path where the generated test file should be saved"
+        )
+    parser.add_argument(
+            "--duration", type=float, help="Duration in seconds of the test file to be generated"
+        )
+    parser.add_argument(
+                "--snr", type=float, help="Signal to Noise Ratio in dB"
+            )
     return parser.parse_args()
 
 

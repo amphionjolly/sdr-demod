@@ -1,0 +1,25 @@
+[build-system]
+requires=["setuptools>=68.0","wheel"]
+build-backend ="setuptools.build_meta"
+
+[project]
+name="sdr-demod"
+version="0.1.0"
+description="Python SDR audio demodulator supporting AM, NFM, and USB with synthetic IQ generation"
+readme="README.md"
+requires-python=">=3.9"
+license ={text = "MIT"}
+
+dependencies = [
+  "numpy>=1.24.0",
+  "scipy>=1.10.0",
+  "sounddevice>=0.4.6",
+  "pyrtlsdr>=0.3.0",
+]
+
+[project.scripts]
+sdr-demod = "sdr_demod.main:main"
+sdr-synth = "sdr_demod.generate_synthetic_iq:main"
+
+[tool.setuptools.packages.find]
+where=["src"]

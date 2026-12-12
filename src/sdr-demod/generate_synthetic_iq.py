@@ -112,7 +112,7 @@ def main():
         "--sample-rate", type=int, default=2400000, help="IQ Sample rate (default: 2.4 MSPS)"
     )
     parser.add_argument(
-        "--snr", type=float, default=25.0, help="Signal-to-Noise ratio in dB"
+        "--snr", type=float, default=25.0, help="Signal to Noise ratio in dB"
     )
     args = parser.parse_args()
 
