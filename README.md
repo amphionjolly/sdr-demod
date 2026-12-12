@@ -70,6 +70,7 @@ Means for you to use it with values you wish
 | `--rate` | `[SPS]` | `2400000` | IQ sample rate in samples per second (default is 2.4 MSPS) |
 | `--output` | [path/file] | - | The file where the generated test file is to be saved |
 | `--duration` | [seconds] | - | Duration in seconds of the test file to be generated |
+| `--snr` | [decibels] | 25 | Signal to Noise ratio in dB |
 
 
 *:)*
