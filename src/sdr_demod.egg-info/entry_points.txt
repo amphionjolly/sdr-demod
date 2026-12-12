@@ -1,0 +1,3 @@
+[console_scripts]
+sdr-demod = sdr_demod.main:main
+sdr-synth = sdr_demod.generate_synthetic_iq:main
