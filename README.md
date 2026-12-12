@@ -17,26 +17,29 @@ Clone the repo and install requied packages
 
 ```git clone https://github.com/amphionjolly/sdr-demod.git
 cd sdr-demod
-pip install -r requirements.txt```
+pip install -r requirements.txt
+```
 
 ## ***How to Use***
 
 ### 1. Offline Testing
 To test without sdr hardware. Artificial I/Q smaples are generated and then its demodulated.
 
-**Step 1:**Generate the synthetic IQ test file
+**Step 1:** Generate the synthetic IQ test file
 ```# Generate 5 second NFM test signal
 python generate_synthetic_iq.py --mode NFM --output test_nfm.iq --duration 5
 
 # Generate 5 second AM test signal
-python generate_synthetic_iq.py --mode AM --output test_am.iq --duration 5```
+python generate_synthetic_iq.py --mode AM --output test_am.iq --duration 5
+```
 
 **Step 2:** Demodulate the test file
 ```# Demodulate NFM test file
 python main.py --source file --file test_nfm.iq --mode NFM
 
 # Demodulate AM test file
-python main.py --source file --file test_am.iq --mode AM```
+python main.py --source file --file test_am.iq --mode AM
+```
 
 ### 2. Live streaming using RTL-SDR
 Plug in yourrtl-sdr dongole and tune to live radio freqs
@@ -48,10 +51,12 @@ python main.py --source live --mode NFM --freq 145500000
 python main.py --source live --mode AM --freq 118100000
 
 # Listen to upper sideband transmissions (USB)
-python main.py --source live --mode USB --freq 14230000```
+python main.py --source live --mode USB --freq 14230000
+```
 
 ### 3. Playing pre recorded .iq files
-```python main.py --source file --file [path/to/recording.iq] --mode NFM```
+```python main.py --source file --file [path/to/recording.iq] --mode NFM
+```
 
 ## CLI Options
 Means for you to use it with values you wish
@@ -65,6 +70,7 @@ Means for you to use it with values you wish
 | `--rate` | `[SPS]` | `2400000` | IQ sample rate in samples per second (default is 2.4 MSPS) |
 | `--output` | [path/file] | - | The file where the generated test file is to be saved |
 | `--duration` | [seconds] | - | Duration in seconds of the test file to be generated |
+| `--snr` | [decibels] | 25 | Signal to Noise ratio in dB |
 
 
 *:)*
